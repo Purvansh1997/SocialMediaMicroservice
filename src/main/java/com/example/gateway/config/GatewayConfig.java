@@ -1,4 +1,4 @@
-package com.example.gateway;
+package com.example.gateway.config;
 
 import org.springframework.cloud.gateway.route.RouteLocator;
 import org.springframework.cloud.gateway.route.builder.RouteLocatorBuilder;
@@ -11,7 +11,6 @@ public class GatewayConfig {
     @Bean
     public RouteLocator customRoutes(RouteLocatorBuilder builder) {
         return builder.routes()
-                // User Service Routes (Testing - same port)
                 .route("user-service", r -> r
                         .path("/gateway/users/**")
                         .filters(f -> f
@@ -20,7 +19,6 @@ public class GatewayConfig {
                                 .rewritePath("/gateway/users/(?<segment>.*)", "/api/users/${segment}"))
                         .uri("http://localhost:8080"))
                 
-                // Order Service Routes
                 .route("order-service", r -> r
                         .path("/api/orders/**")
                         .filters(f -> f
@@ -28,7 +26,6 @@ public class GatewayConfig {
                                 .stripPrefix(1))
                         .uri("http://localhost:8082"))
                 
-                // Product Service Routes
                 .route("product-service", r -> r
                         .path("/api/products/**")
                         .and()
@@ -36,7 +33,6 @@ public class GatewayConfig {
                         .filters(f -> f.addRequestHeader("X-Gateway", "API-Gateway"))
                         .uri("http://localhost:8083"))
                 
-                // Payment Service Routes
                 .route("payment-service", r -> r
                         .path("/api/payments/**")
                         .filters(f -> f
